@@ -39,6 +39,7 @@
   - LUKS v1 (legacy and Hashcat PBKDF2 modes: SHA-1, SHA-256, SHA-512, RIPEMD-160)
   - Huawei / H3C / HPE Comware $h$6$ [#277][#277]
   - mega.nz password-protected link (PBKDF2-HMAC-SHA512) [#277][#277]
+  - MetaMask Mobile Wallet [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]
