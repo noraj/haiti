@@ -45,6 +45,7 @@
   - PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40 [#277][#277]
   - Perl Mojolicious session cookie (HMAC-SHA256, >= v9.19) [#277][#277]
   - QNX 7 /etc/shadow (SHA512) [#277][#277]
+  - RACF KDFAES [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]

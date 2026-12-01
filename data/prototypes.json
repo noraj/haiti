@@ -3899,6 +3899,20 @@
 		]
 	},
 	{
+		"regex": "\\A\\$racf-kdfaes\\$\\*[^*]{0,8}\\*[a-f0-9]{32}\\*[a-f0-9]{32}\\*[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 14200,
+				"extended": false,
+				"name": "RACF KDFAES",
+				"samples": [
+					"$racf-kdfaes$*USER*E7D7E66D000180000008003200100010*00112233445566778899AABBCCDDEEFF*5390653DEC0316FB5AD56053208056A6"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A\\$3\\$\\$[a-f0-9]{32}\\Z",
 		"modes": [
 			{
