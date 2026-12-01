@@ -8208,5 +8208,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A(?:P![A-Za-z0-9_-]{118}|P![A-Za-z0-9_-]{139})\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 33400,
+				"extended": false,
+				"name": "mega.nz password-protected link (PBKDF2-HMAC-SHA512)",
+				"samples": [
+					"P!AgD________U2XVjJi1vxkJgMPf5rkQYUn1H_6WI_sKtiic69mqBKP_____________________O_PDG0Om7BSapL1QoRAgUrz9vzaZmrYnU8t-Au6hteg"
+				]
+			}
+		]
 	}
 ]
