@@ -3978,6 +3978,15 @@
 					"$pbkdf2-sha256$12000$fK8VAoDQuvees5ayVkpp7Q$xfzKAoBR/Iaa68tjn.O8KfGxV.zdidcqEeDoTFvDz2A",
 					"$pbkdf2-sha256$12000$MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg$94Z71JhWYUP2E0IrQrexc8AMhHzVB4bwkxh7n0FCnns"
 				]
+			},
+			{
+				"john": null,
+				"hashcat": 40065,
+				"extended": false,
+				"name": "NetIQ SSPR (PBKDF2WithHmacSHA256)",
+				"samples": [
+					"$pbkdf2-sha256$100000$MDUzMTE4NjQyNDc5NTQxMjAwMjg1OTYxNjAxNDgzNzc$bwYpAyQ2g5PqdnMj8mJ46mkwQbyztw8gEQqnhDHj48c"
+				]
 			}
 		]
 	},
@@ -4731,6 +4740,15 @@
 					"$pbkdf2-hmac-sha512$56789.3132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738.c4ac265e1b5d30694d04454e88f3f363a401aa82c7936d08d6bfc0751bc3e395b38422116665feecade927e7fa339d60022796f1354b064a4dc3c5304adf102a",
 					"$pbkdf2-hmac-sha512$10000.82dbab96e072834d1f725db9aded51e703f1d449e77d01f6be65147a765c997d8865a1f1ab50856aa3b08d25a5602fe538ad0757b8ca2933fe8ca9e7601b3fbf.859d65960e6d05c6858f3d63fa35c6adfc456637b4a0a90f6afa7d8e217ce2d3dfdc56c8deaca217f0864ae1efb4a09b00eb84cf9e4a2723534f34e26a279193",
 					"$pbkdf2-hmac-sha512$10000.78783334353637383930313233343536373839303132333435363738393031323334353637383930313233343536373839303132333435363738393031323334.33cfd654a173d39fcae804ba07744d276d184ca85f1e422a623aa7eec66b6bc372074551f9ded2bdff225a9afc22f4f0565d32fab2a0a639f81dddd8f347523e"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 40066,
+				"extended": false,
+				"name": "NetIQ SSPR (PBKDF2WithHmacSHA512)",
+				"samples": [
+					"$pbkdf2-hmac-sha512$100000.0211258841559010919749469547425215185689838310218571790549787198.1659e40e64daf84d635a5f1ed2f5708f6735233bed471994bdc0307b3c5f77597f79bdcdd088d1e79357b383809ddfd84379006b49e14f4ff45c449071478777"
 				]
 			}
 		]
@@ -8238,7 +8256,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$MSONLINEACCOUNT\\$\\d\\$\\d{1,5}\\$[a-f0-9]{64}\\Z",
+		"regex": "\\A\\$MSONLINEACCOUNT\\$0\\$\\d{1,5}\\$[a-f0-9]{64}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8247,6 +8265,85 @@
 				"name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
 				"samples": [
 					"$MSONLINEACCOUNT$0$10000$91869d1d5d3a1df25dd3f0e57bbc226a43641bc03086dcb5b6672941fcabce01"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sspr\\$(?:0\\$100000\\$NONE\\$[a-f0-9]{32}|1\\$100000\\$NONE\\$[a-f0-9]{40})\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40057,
+				"extended": false,
+				"name": "NetIQ SSPR (MD5)",
+				"samples": [
+					"$sspr$0$100000$NONE$2c8586ef492e3c3dd3795395507dc14f"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 40058,
+				"extended": false,
+				"name": "NetIQ SSPR (SHA1)",
+				"samples": [
+					"$sspr$1$100000$NONE$b3485214dfa55b038a606a183a560dab7db4ecf1"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sspr\\$2\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{40}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40059,
+				"extended": false,
+				"name": "NetIQ SSPR (SHA-1 with Salt)",
+				"samples": [
+					"$sspr$2$100000$CxCpGqosk9PkCBcoRFp6DLjjRhVEJKK8$a33283d71c2ecaf4f3017b0a89feca2fc879221c"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sspr\\$3\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40060,
+				"extended": false,
+				"name": "NetIQ SSPR (SHA-256 with Salt)",
+				"samples": [
+					"$sspr$3$100000$ODk2NDA5Mjc2NDIwMjMwMjQyMTQ1NzMz$7195873d47c7e3627510862e37fe7cab9bc83b91feecb9864841bf80cff92419"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sspr\\$4\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{128}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40062,
+				"extended": false,
+				"name": "NetIQ SSPR (SHA-512 with Salt)",
+				"samples": [
+					"$sspr$4$100000$NzYwNjMyNDc2MTQ2OTE4NTUzODAyODE3$0ce2e8b8efa4280e6e003d77cb45d45300dff3960c5c073f68303565fe62fe4ff3ada8cee7d3b87d0457335ab0df73c5c64ee1f71ccf6b8bd43a316ecb42ecd4"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$pbkdf2-hmac-sha1\\$100000\\$[a-f0-9]{64}\\$[a-f0-9]{40}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40064,
+				"extended": false,
+				"name": "NetIQ SSPR (PBKDF2WithHmacSHA1)",
+				"samples": [
+					"$pbkdf2-hmac-sha1$100000$7134180503252384106490944216249411431665011151428170747164626720$990e0c5f62b1384d48cbe3660329b9741c4a8473"
 				]
 			}
 		]
