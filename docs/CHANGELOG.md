@@ -44,6 +44,7 @@
   - NetIQ SSPR (MD5, SHA1, salted SHA1/SHA-256/SHA-512, PBKDF2-HMAC-SHA1/SHA256/SHA512) [#277][#277]
   - PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40 [#277][#277]
   - Perl Mojolicious session cookie (HMAC-SHA256, >= v9.19) [#277][#277]
+  - QNX 7 /etc/shadow (SHA512) [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]

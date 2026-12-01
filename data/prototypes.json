@@ -3065,6 +3065,20 @@
 		]
 	},
 	{
+		"regex": "\\A@S(?:,\\d+)?@[A-Za-z0-9+/=]{64,100}@[A-Za-z0-9+/=]{16,60}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40041,
+				"extended": false,
+				"name": "QNX 7 /etc/shadow (SHA512)",
+				"samples": [
+					"@S@vm2nBGHes6QkXra0f74XmouSiRzjYD3r/0py+txv0Kr8A4hCPMGFHoZqr41JFiYcJPPOeIheqFseMyLyw/15Pw==@NDY2MDEwNjk3YjBjYzM2MzliMzc3Mzc0ZTNiMTAzNzE="
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A[a-f0-9]{256}\\Z",
 		"modes": [
 			{
