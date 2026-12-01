@@ -8236,5 +8236,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$MSONLINEACCOUNT\\$\\d\\$\\d{1,5}\\$[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 33700,
+				"extended": false,
+				"name": "Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256)",
+				"samples": [
+					"$MSONLINEACCOUNT$0$10000$91869d1d5d3a1df25dd3f0e57bbc226a43641bc03086dcb5b6672941fcabce01"
+				]
+			}
+		]
 	}
 ]

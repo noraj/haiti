@@ -40,6 +40,7 @@
   - Huawei / H3C / HPE Comware $h$6$ [#277][#277]
   - mega.nz password-protected link (PBKDF2-HMAC-SHA512) [#277][#277]
   - MetaMask Mobile Wallet [#277][#277]
+  - Microsoft Online Account (PBKDF2-HMAC-SHA256 + AES256) [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]
