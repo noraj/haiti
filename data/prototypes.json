@@ -8524,5 +8524,20 @@
 				]
 			}
 		]
+	
+	},
+	{
+		"regex": "\\A\\$bfe\\$\\d\\$\\d\\$[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44800,
+				"extended": false,
+				"name": "bcrypt file encryption (.bfe)",
+				"samples": [
+					"$bfe$0$1$3df99b78ab57b6bebdf53f2b66b69c0b"
+				]
+			}
+		]
 	}
 ]
