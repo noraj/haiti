@@ -5122,9 +5122,12 @@
 		"modes": [
 			{
 				"john": "monero",
-				"hashcat": null,
+				"hashcat": 45500,
 				"extended": false,
-				"name": "monero Wallet"
+				"name": "monero Wallet",
+				"samples": [
+					"$monero$0*982cc13dd90ed2e2970294b2a67480826acaf8eeedec74acccc5929c33d6b7cf01609f0ddb72817579c4375bd1d8f4d47c36c67d83bd3a817d1242211c6824720e430757c24238189875fbb7fe5e643b4273ac3912c7f4f6998ed1086634cebcce035a4af0122c2a6e601ff160bcfa0cfce06d8b3dd38915aa4f6067a732f954da2029ccca5664bbf5df2b2ce046918eec9b71224ec75418686eb437678ebfba50ed3e07ce0bba39f45610775b9958f44b3a53bf3294d7c55f2c455e2ada17f4426969fbc57cc659793892e558b163dd4826889c865b685ea49c54744ecbfcce9d9d39d16e8874a35ec767ab5b69e498f0989f7dd22becb2d50797e7c2867536bc6a1e9b0ecc0d864204c5114fef9ed86d962fced5cac90dbb33a72d16753075bf"
+				]
 			}
 		]
 	},
@@ -8260,7 +8263,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$luks\\$1\\$(?:(?:sha1|sha256|sha512)\\$(?:aes|serpent|twofish|blowfish)|ripemd160\\$(?:aes|serpent|twofish))\\$[a-z0-9:-]{9,16}\\$(?:128|256|512)\\$\\d{1,10}\\$[a-f0-9]{64}\\$(?:[a-f0-9]{1000}){128,512}\\$[a-f0-9]{1024}\\Z",
+		"regex": "\\A\\$luks\\$1\\$(?:(?:sha1|sha256|sha512)\\$(?:aes|serpent|twofish|blowfish)|ripemd160\\$(?:aes|serpent|twofish|blowfish))\\$[a-z0-9:-]{9,16}\\$(?:128|256|512)\\$\\d{1,10}\\$[a-f0-9]{64}\\$(?:[a-f0-9]{1000}){128,512}\\$[a-f0-9]{1024}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8351,6 +8354,12 @@
 				"hashcat": 29543,
 				"extended": false,
 				"name": "LUKS v1 (RIPEMD-160 + Twofish)"
+			},
+			{
+				"john": null,
+				"hashcat": 29544,
+				"extended": false,
+				"name": "LUKS v1 (RIPEMD-160 + Blowfish)"
 			}
 		]
 	},
@@ -8521,6 +8530,667 @@
 				"name": "PDF 1.3 - 1.6 (Acrobat 4 - 8) w/ RC4-40",
 				"samples": [
 					"$pdf$1*3*40*-4*1*16*5e1f73575e1f73575e1f73575e1f7357*32*c0be424bef466277092f2a1ba0fbe506ebabe5c01db100dedc0ffeebabe5c01d*32*0ff1cedeadce110ff1cedeadce110ff1cedeadce110ff1cedeadce11babebabe"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$encfs\\$\\d+\\*\\d+\\*\\d+\\*\\d+\\*[a-f0-9]{40}\\*\\d+\\*[a-f0-9]{32,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 2200,
+				"extended": false,
+				"name": "EncFS (AES)",
+				"samples": [
+					"$encfs$192*10000*0*20*59e4e3c5a420133eff84e7fca2ba8fa35a932506*44*561fe2ac319eba49867cbe3a48eaf0fa776bd7c1e6ccdcbc1928e57af6f8219aeca08cad2b724cef32ad4c67"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$openssl\\$\\d+\\$\\d+\\$\\d+\\$[a-f0-9]{16}\\$[a-f0-9]{64,}\\$\\d+\\$\\d+\\$[a-f0-9]{64,}\\$\\d+\\$.+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 2300,
+				"extended": false,
+				"name": "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
+				"samples": [
+					"$openssl$0$2$8$104b209a894f6f85$b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$0$64$b02c988ebdb3ab5fd68a946d97e5e13bc451abfcc9af6a383398c499ca894175b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$1$hashcat"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$xchain\\$\\*\\d+\\*[a-f0-9]{64}\\*[a-f0-9]{64,}\\*[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 15800,
+				"extended": false,
+				"name": "xchain-crypto Keystore (THORChain, THORSwap)",
+				"samples": [
+					"$xchain$*1024*000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f*3ce156b0a3960af99263a7ab09f420f6d556427b905edee06ce4563ea049d39ef11eaac4f3420dc6f7a367751cd69a19fe9337bf6181457a00ec238f1d0f0a2838f8b584513738a82e071e*97ac65d0d9fc3ec6c4895c00fbb4920af4b936a1b338af33eed30ff15b3b1d52"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$gpg\\$\\*0\\*\\d+\\*[a-f0-9]{64,}\\*3\\*\\d+\\*(?:2|8|10)\\*9\\*\\d+\\*[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 17060,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-1($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*63*1c890c019b24ce46afd906500094ad1afde4d56b9666dee9568cf2d47315b36e501b340813a62b8b82b72492b00a4595941ebd96de8eab636a00210bc57a13*3*18*2*9*65536*20538c8d69964d96"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 17070,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-256($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*74*cf40ad9955f776b5fdca1d01bc537d52e9686708c76a659f8082eafc790ddcb493c5d7f162dd87a7947ad2712a44b013ac678bac757c29654bdb36ea191cb4676e15140ffc73de36aaac*3*18*8*9*65011712*a743336030810e94"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 17080,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-512($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*77*1318a713e347d8ea82e351b4b09e43e810f94a51ccd2342af27a1de2ed86ee467e0e1adc5b35401231923f245741d4728b8e29d845fac508e20b5c01a676ce3a30315e7489e82940e29f80772d*3*18*10*9*65536*a0fe0ce36d3030a7"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$pkzip-stream\\$\\*\\d+\\*\\d+\\*[a-f0-9]{2}\\*[a-f0-9]{2}\\*[a-f0-9]{8}\\*[a-f0-9]{2}\\*[a-f0-9]{32,}\\*-\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 17240,
+				"extended": false,
+				"name": "PKZIP (Streaming)",
+				"samples": [
+					"$pkzip-stream$*0*0*5a*4e*c7da6c5b*c7*963adfae487332dce29a57023cf0bc4b9e4d1273142a8c580c7212de0ec7dc414e7e5f6b09e2e0f0bb7bedb35cb5cd3c62668ea2257c89c96c221a8068db1c001f90341405a2b38794c204c11956b9a676bf465416d53a119039*-"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$tronlink\\$[a-f0-9]{16,64}\\*[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 30800,
+				"extended": false,
+				"name": "TronLink Wallet (PBKDF2-HMAC-SHA512, AES-256-CTR)",
+				"samples": [
+					"$tronlink$37623463666432613965366231386433*b60fdbf851a8d4d8822dbc5e3959464202a5b3d51a2da85b0832bbd4c8ff1e3072ce7e403cc3ed58713b70c9b4130aba5d763dd07d127a22d1eec3ef6190ea85"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$dogechain\\$\\d+\\*\\d+\\*[a-z0-9+/=]{44,}\\*[a-z0-9+/=]{16,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 32501,
+				"extended": false,
+				"name": "Dogechain.info Wallet (AES-GCM)",
+				"samples": [
+					"$dogechain$1*5000*bF98K2vULFQ/eh8kqwKU3hST7DYFTMQKvnJrL5iGxTDlLvkKEmo0KrB5qB6YMkGcdet2xHVEcuEUuPiM9r6MIHGsBaQ49oSJX6gucGnlszzFBDpFu5XnOO96s4NMmdwF52n85xG1tHEtRwYMyIOHvOYzxTs3I6WTxbkE0XRCLGlOyVmSQf9EWzw9fAXm6FJ2qD3jpAXIoKGiL3GTrkoJL0SWbccTn+OereIIQIB6ZCirmXYd//eJR1DYomSyzmKTpyZMv3uLzq4QXlYG2muuvjqEd5qnJU5GaNA9qpsdpT+RntKI0w==*qrvM3e4AESIzRFVmd4iZ/w=="
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$dashlane\\$\\d+\\*[a-f0-9]{64}\\*\\d+\\*[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 34900,
+				"extended": false,
+				"name": "Dashlane (legacy, local master password)",
+				"samples": [
+					"$dashlane$1*523f57cffb40609f4a3b00288a1223cf8ec4b8c1610fe4afdea345a21563eae9*220*5e906e7dce3d12999bf7d627756e2267f3f5061e457a47736d1174959ed4f9e316a30fdee0a60493de83dd6f8b669ed420172ad9e2f1c1269aa9716d664cf2a005b44834f696c0473a8858647adc07d9b02ec3ece33eae250289bb1d2efbe9c4c181ae326dccabb552939f5fca72dc4b83c846e95a67eb3fbd04ca5fc216f4de16893bb434ba878e34e1870fb1814355e192488bb6bdab8e18f3c983e599800c458711a27ebeb595f6757a1393035b92bbc46bc9ccea75b77ea47b413e08b3aa9818ebf3369eb954d1fa44a202c2cd9e28d48b3dd5a185caa4674caf"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$hashids\\$\\d+\\*\\d*\\*[\\d,]*\\*[a-z0-9]+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 35900,
+				"extended": false,
+				"name": "Hashids (salt search)",
+				"samples": [
+					"$hashids$0**1,2,3*ROiyIx"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-z? ]+:[a-zA-Z0-9]{26,35}:m/\\d+'/\\d+'/\\d+'/\\d+/\\d+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 36001,
+				"extended": false,
+				"name": "BIP39 Seed Recovery (ASCII, P2SH/P2PKH/P2WPKH)",
+				"samples": [
+					"abstract lunar skin valve feed ? argue nut dinner hood carbon excuse:1PqtiyoSVEqUmSPMHVTLDmGxoCxW6pqmy7:m/44'/0'/0'/0/0"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$cardano\\$\\d+\\$\\d+\\$\\d+\\$\\d+\\$[a-f0-9]{68}\\$[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 36700,
+				"extended": false,
+				"name": "Cardano Daedalus Wallet (Byron era, spending password)",
+				"samples": [
+					"$cardano$2$16384$8$1$582024d30367feda5ece6185c0b1eeb70af43746ce7c48c3a7cf09afcdf01f636df7$6379785ebb2033411f194070c7a925ae367e932a9b7f1e0248c14eec7a561699"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$gocryptfs\\$\\d+\\*\\d+\\*\\d+\\*\\d+\\*\\d+\\*[a-f0-9]{64}\\*[a-f0-9]{128}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37200,
+				"extended": false,
+				"name": "gocryptfs",
+				"samples": [
+					"$gocryptfs$2*1*65536*8*1*c97f0d91b8b00afbfa3deab56ac15c028fce0d2ca6c117708c070526620bb58a*80e27fe62a19b29fbd369220e839d8311d7765ab1e06c697723814463be668f9d595cde59a98db0aa5cf61d9639bd4e65d3618a340c5edbad7095fb5a5c7df97"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$copay\\$\\d+\\*\\d+\\*\\d+\\*[a-f0-9]{16}\\*[a-f0-9]{32}\\*[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37230,
+				"extended": false,
+				"name": "Copay Wallet Backup (sjcl, AES-CCM)",
+				"samples": [
+					"$copay$1*10000*128*fdd3d69769caba38*56fd843210de7ce0106da6f89b29a792*189381870ef3cf7d39eaa9be2418c0e8"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$bitgo\\$\\d+\\*\\d+\\*\\d+\\*[a-f0-9]{16}\\*[a-f0-9]{32}\\*[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37231,
+				"extended": false,
+				"name": "BitGo Wallet Key (sjcl, AES-CCM)",
+				"samples": [
+					"$bitgo$1*10000*256*7b4fa2ad3e8b6e4a*0f1e2d3c4b5a69788796a5b4c3d2e1f0*8ee5e9900936f4c80015c10df3666d34"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$blockio\\$\\d+\\*\\d+\\*\\d+\\*[^*]*\\*[^*]*\\*[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37232,
+				"extended": false,
+				"name": "Block.io Wallet Key (Secret PIN)",
+				"samples": [
+					"$blockio$1*0*2048*-*-*43c003fa3c4d44a5837d4130bedff2fc"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$metamask-short\\$[a-z0-9+/=]{44}\\$[a-z0-9+/=]{24}\\$[a-z0-9+/=]{44}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37240,
+				"extended": false,
+				"name": "MetaMask Wallet (short hash, 32 byte vault)",
+				"samples": [
+					"$metamask-short$jfGI3TXguhb8GPnKSXFrMzRk2NCEc131Gt5G3kZr5+s=$h+BoIf2CQ5BEjaIOShFE7g==$R95fzGt4UQ0uwrcrVYnIi4UcSlWn9wlmer+//526ZDw="
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$ppk\\$2\\*[a-f0-9]+\\*[a-f0-9]+\\*[a-f0-9]*\\*\\d+\\*[a-f0-9]+\\*\\d+\\*[a-f0-9]+\\*[a-f0-9]{40}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37800,
+				"extended": false,
+				"name": "PuTTY Private Key (PPK) v2, AES-256-CBC",
+				"samples": [
+					"$ppk$2*7373682d727361*6165733235362d636263*686173686361742d74657374*279*000000077373682d727361000000030100010000010100f29873dc52a9d790e2fce16d93232bfd7f0df8800dffe790b4c41e18f38de19ff817a084c23f330df65315f78e4a14b90799ee01401e1e41bcc3b4d6c0f5e5dedca05d3749347a0ea88846acc61891bf2a909014b67572a795147bdca3b613ec8071adb6c205e21a629eac8b509fd23e1ac1fa59cb0730ffac0436386ac106132b53da087af3baa3164ea5f56db401712d49ac6bf971b266403a8f402d7f462e3fed48552bc4e1910d6982cc3304eb738b730c1283185f3875e7bf30969d73bf250da52afbbd6668c4867c2b98583cde4e0aad0c3f32fe0d607d73b1d9f4f3930bc1ae2ef0fe3438441a3c3ec892ed25ba041376867b9eb314ae98901b8f0fc7*672*a289922b282c92716771f3f53b279b0dfb595a04ed09d640e67c15db5ec615407f04f8ae18d74f8c565a8660d292b3e126f1c70d92dcf2ccce5ed013657b81321cf4ffdf087cf7d76be74569ee3e029f315326b4765dafe9b3bb763b7b156e15e0466937d7d3862df974b8d521de4b93b9f0b3537401a55080c2f5baa54aff3bbfbfad1c5b3a404530d794adeca41563f734037fb93477c35089f60452dff091c72156df55df05f25860b4fcf1b2ca1ce2ee837268a6988e7f379e248e301d85489b220bd6425ae5e82359354babe017b2501f7191c8d48f691c646f148bb4eb07598e9ba97726a8b0dcff472a398da44c17be0493916bcda7174a5db89abb58a8568edafe9abef04430a965fe1800859afb0e829b216e9c92f14bb052ea822d2e6b0b3940814f1160ef38c213b3157eb0e7118a37787b45be70d7efb2a5c1748ee9d05b5d715f9e1980dd1f84f895dadadeade61e31b451ddd8202764d38c1fca2a03862e760e18ccb1a8aae5be21381cf35fb766f6ddb375ad932ee9fe4ff35aebd347dc3d6418ca26fc477e0eddabee56451870e075df9682319e3bb0cc4ce0de21930ddf7cbcf26ca9a3a1de1f664faff708bcafc5c8ff031b0748d0373010ea6368ab6d0d1d34b65162ff68731a1514630450afe8db5a38a90f445e6892cbdd2792eeabf983f3776644884769e8b284db46bd49cdbf1bc95ea2f6c8b4ddb723a26aa5c80486b6ef477010cb36214940462e4a79d8fe4271f1b94ba9aed9576ba0ea808f34eda231e8f1acc28ad6a33f8e97e66896967be838fc743b19107bd1c7bd54eb63e11d9695bf535af7e475cf314c38a4fc9f615a00f242ddaf0bee60c966222b24fb7ff8b9ca96d2d2eae4f262b793dab9f0ba31a4d2b2894a75f2e8d28c632a203dcadce665a944ab1ed28b7f94bb70389ee480aec457d9c397*9997e19941a1b91f2c5b065a146dbd78d5254d10"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$ppk\\$3\\*[a-f0-9]+\\*[a-f0-9]+\\*[a-f0-9]*\\*\\d+\\*\\d+\\*\\d+\\*[a-f0-9]+\\*\\d+\\*[a-f0-9]+\\*\\d+\\*[a-f0-9]+\\*[a-f0-9]{64}\\*\\d+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37801,
+				"extended": false,
+				"name": "PuTTY Private Key (PPK) v3, Argon2 + AES-256-CBC",
+				"samples": [
+					"$ppk$3*7373682d727361*6165733235362d636263*686173686361742d74657374*8192*5*1*23b9cc046d6d9af8e60be2e6eed39d2a*279*000000077373682d72736100000003010001000001010098bb6c83ccc27f6fcfed487e58b2d93187bb3401a0931f45f4d02930b1a5c5d4e305a487f6a19f4ea125ef08a5f5452defd64c18e0da11eea41f905368cafbe61dea46a8a315f55018129cdb830dad3a43ee8d45300c1aabd9de9878bd7805930b331c649ff8ae723aef6aa7bffa09b9efa08e57ae9406d335063a7d0a13bc18731a21c8797d09a063d66b914dab2e6878e9c4a194526775c19554373b92d218904ea79d7a149ebbbf6203baeec704aa227a5630cdb840a14fda4ff4382e26689a2df3520e19de4f905f8d2a13d53f50d7907ad3b1b07a20dafbf8e1c786cf831eb775519ca03d1334b50c37983361508878cd1be2d0e11ce80476e25eccfa51*672*9756c8801c2642539ea538f3c22c25e8a91dd61aa7e898d6ebcf35f4f4d11c8d03dd5e4b77e6d8accc61dc9ef8ac5fc2bf53c2b9dc45159031de698865f90e7edb11fb912f6f32f0e42bfe597782d8c69355e15eb112fbfa82adee68094180f85e90f757db7bc12a047e95372bf297d857729a7ed29381c0d9f99610f60a0268ff35f6986ab760155b2d4247fc00af69c8e009f52453a9788b6e7c4063820a8a0ba9f28d8df832cbfab6d29848d5b7665534438232790da8a47df5601958e6b2cb1582d9e515a5b70c10a442c9902d49f3fb319553a875d677d3ecab3813731a6056a14af6b3b0996ade62a046ed06beb18a571745850bbf1b007fd39e4d079cd13652d9756b1d7c2c2fe3c1400d3555764f4c7ce2e825cfa012a3ada6baaa7fd58022060aa36da310acdd87b095a402e3325751d4d68779d1bb9e336d57e2083565c05444bcae0a0c2b8d7bf19a5c52709f5cca52bca1d0750a1e2b740a865d8380fec80e32b9e5d1981da676f36435461a11b7f423f24f94d867a5c5d327a8486d9a6bae62172b3fd303fc231e981e83d29416579fa592600fc415d727c764cf4eddf5ff492c2000556c240787e108ca94b0bd2fdc53e1a1f6e49bf871162be3e3de7aef8819f0db008cd304f90bc3019b8f782dd77456b8865959dda6dcc00d8a0a3c57b827844266cf208919641c690ebe5f9780e642f41b80b5017e32ea7006d7695b1c29a3f8b68c34c0695b47ca94b0ef601cc4e3ced893880cb61b6d68cabcb7386f5a155f22b53a3852b277a794016d7085d8eaf2a4a69a37b2bc95e03446feeb0c405ff660c17ef9fd9be52f8cc6d8e5fb0c384e91b9ac36b50831d1afc17733b7faafa45b5d9d70583848c28586e9b1ebd0a03559c9fb149f05303aaa4e80427a4492d920800f38652e9b029ad08ae364786a84195fc61abb51df*2d4ae0f2609f6900dbefb4a2d8760da6dc37d37de63e97fdd4f1677050de7ad9*2"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$BestCrypt\\$(?:\\d+\\$){8}[a-f0-9]{64,128}\\$\\d+\\$[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37900,
+				"extended": false,
+				"name": "BestCrypt Container (.jbc), SHA-256 + AES-CBC",
+				"samples": [
+					"$BestCrypt$1$5$3$16384$240$3154116610$128$32$42ea77745d3430a906f988ce035de539626dd6ef256120cabca0995e3682b89b$1$4ba52a18d7a31b9e460fe89940e879d51e3ef775240233864f11e4cbba50cb716488878ab4d5cc039c56d3cf5eb6682e8a97c35edd5b187d1f361e05c3714fcca4acc7dd158ee2cb43a5043aa795d8cf992abdcb1bb3d159b90a934ff5b9f2faa5112ed43d88c55b6cc19e478c3d7a6f6198f51273ce99a6910837227a8f681e1cc3c10b0573644628775a03b40c0e651aecf19599578a1d5de5f2791267b67beabc40e40632261190663484d0d9f4ffb5403a60cc14bcfd803d83871cbe1dfd5b6d31452c6696fb3d563d0bb28b7b8010dd0b161441530cac8a345d867146edb3a09c4b35e928add8955a414dc402b5ee89bfde514769f93defa22c6399b07f"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 37901,
+				"extended": false,
+				"name": "BestCrypt Container (.jbc), SHA-256 + AES-XTS",
+				"samples": [
+					"$BestCrypt$1$5$3$16384$240$3154116612$128$32$51f7450dccbb1c947dd46138bf0d80d588b6938b02505642dde9e1ea61481485$1$a186f281fbbc68f3b27c7b4cc16b7916a2e19c2695b34ee4133a6ac6373db67b88fb54e3def1c0d288d3170dcb5860c2f190ab199fde7f1072a2a109441e608ae46890c5f18ab80803012a43d9cc595a45c5b9ed8b3ed3330cab1a29e5a96512e2f2e0e5927d6836c3a67c1cd13a61a8201a0a99be84c3e19e6d8a12330ae72c22179d37bb7d55034bb96b5cf9f73c11fa82be31d06bfe33305b616cc72079777a5f1f4a720b56470a83da08c17cbc86e34961c4f0bdb8556e2afa0b2b890780e03304725ce7cf8c592f037beb04b393f4f02e3bc9f6582082a39d31f2e643c5f7811f30eeee2ccc6c11496b7d70dc0d300e145408d28448ff5d929c42007dbe"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 37902,
+				"extended": false,
+				"name": "BestCrypt Container (.jbc), SHA-512",
+				"samples": [
+					"$BestCrypt$1$5$3$16384$240$3154116612$10$64$7f36390c85bc5695d49d5d135cb09e00cbf738bb203d0f0a0181805acc15d1cc6f856af0f738c44eead724a854700700a1595b5b30d47242a277b60df6491dde$1$a5b6a69b5cb04be789b42e1f50d3426048ea0df06c3b9a9932d85bd54b99aae202c1ca2e283786a4154f09fa01014ecab7f95c3b9a9b6adab1a695153ca8bffec2408566a7da986c0f107c57404c96823bbdc18a4b11337d211b49d7a133cf951b03c54aaccf3ed9b6445e472ba508add524fb67343e954efe313f544d8ecd6f99e9731fa147c62e17a07954f4a265b43cad4247d61529a3e8760d91c5a4314238eb78e10c2521309b7b827be302a32ee37e03854a8c4f872a07fac709b6170f2e7bd9d723f65ba3fd3766c42ed4a4f8dcc55e4c3b9d4e1dcf2bc54a23a87763f4379afdd9d8e934f254f713f3ba80369f26de2c5195c5e04405acdb2893990a"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 37903,
+				"extended": false,
+				"name": "BestCrypt Container (.jbc), Whirlpool-512",
+				"samples": [
+					"$BestCrypt$1$5$3$16384$240$3154116612$129$64$06b513b2ac314636f616747c4171700133c00d335ee6a6c3a8db60bf672531624f099fa90b8047a5aceb2492c5858cab529cf9ba5d7e8c715e33517b64ef4251$1$5fc5bf3251a22f40cd23bf7a2bed453915f9037d80630d50c4c1d9d5ed3380fbf495e3013a2f1ada864afb2d4cdcc8dcaa8f86be5898bad53244d4382a42ba857420cff29b85c644c43305e9d0daf70a8db9dcaa0acc2d6b7c7e16374c30936a7d457a155ad5f6427c2818b85065eb6ab3751f91d8321ccdbfd13df038a26a01dbee887db43564588a7387e001ec5d23b22cb003a814ebb7cb4cec9b4cfd93e15bdedff0dd6dbbfff6e7fb3abf5f29ce891e3e432795600ea447c95a0900bd48d5ecc18fd6191b34dffe411412e8e8a8a8840d95cf77a51fb58248fbf940429a977f6f392cf6d1fe7b1ead0ee7ccc5264725c476b3f1fe087ffb8d811b6b2a8b"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-f0-9]{64,}:[a-f0-9]{64,}:[a-f0-9]{16}:[a-f0-9]{16}:[a-f0-9]{32,}:[a-f0-9]{16}:[a-f0-9]{32,}:[a-f0-9]{32}:[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 38100,
+				"extended": false,
+				"name": "IKE-PSK SHA256",
+				"samples": [
+					"101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f:808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf:0011223344556677:8899aabbccddeeff:404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70717273:01000000c0000201:a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf:c0c1c2c3c4c5c6c7c8c9cacbcccdcecf:8673eea20ce3f1b51bd45531bfb62f83079717d6a3afb4543b8d6ad378eae10d"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$dmg\\$2\\*\\d+\\*[a-f0-9]{40}\\*\\d+\\*[a-f0-9]{64}\\*\\d+\\*[a-f0-9]{96}\\*\\d+\\*\\d+\\*[a-f0-9]{32}\\*\\d+\\*\\d+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 38301,
+				"extended": false,
+				"name": "Apple DMG (encrcdsa v2, PBKDF2-HMAC-SHA1 + 3DES key)",
+				"samples": [
+					"$dmg$2*20*d5a8b5c49c9e5c2f0f2f6e1d4c3b2a1908f7e6d5*32*0123456789abcdef000000000000000000000000000000000000000000000000*48*a1933cbe0c2e058e2cb461699cf4ca28e356eedeba184f0c97e483212662157f6c6e2cbbd3c5fcdb79e89605e6b0ca2f*1*16*913bbac2f8cef4efe5cddb4fc0c74068*0*1000"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$dmg\\$1\\*\\d+\\*[a-f0-9]{40}\\*\\d+\\*[a-f0-9]{80}\\*\\d+\\*[a-f0-9]{96}\\*\\d+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 38302,
+				"extended": false,
+				"name": "Apple DMG (cdsaencr v1, PBKDF2-HMAC-SHA1 + 3DES key wrap)",
+				"samples": [
+					"$dmg$1*20*9c82b419bdac1b3e6b71f8a6b99a7501f34b6950*40*5da479e292e0acf67a9fa3e24d0a767cae2f645ff63836665068637188f4b80295de79aabdbc2536*48*9b136165ee73418631ccf28d5e77073788ae921df596649a7a7789585db0f13f446d5927967e2ede20ce8a4f5389185d*1000"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$krb5pa\\$3\\$[^$]+\\$[^$]+\\$[a-f0-9]{32}\\$[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39000,
+				"extended": false,
+				"name": "Kerberos 5 AS-REQ Pre-Auth etype 3",
+				"samples": [
+					"$krb5pa$3$user$realm$df8e4459369e8f512f827f8a55b552c2$4668bc8fd02db4118264d02c1c952b1018636eb1d3e0888ac5c860d9ee897b6ed71483dc0bbfa4d7"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$krb5tgs\\$1\\$[^$]+\\$[^$]+\\$[a-f0-9]{32}\\$[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39100,
+				"extended": false,
+				"name": "Kerberos 5 TGS-REP etype 1",
+				"samples": [
+					"$krb5tgs$1$user$realm$0a47b86e58028355b853b493fde21c3b$71dc52f58d538ed229fb3b0ce43e9a0e4801773037e956cff5547b558e295dbc0a89a48c7efb1b5c6fd856a37db0adea1a76fefcf8a922d4d5c288cc69e542b5de3eb02876e0e018783b3fcd5b9fe8f0b8b208928c8912a5039812078d5b100e4914875c8d8178ff41756945496d507b1a062f52c28b79f9668171a8cf3d2a3ebb97d5d6ba5a136f0d9845b14058455e681f7b067177a96c5cfc20fb78a04b8838f6b86dd52fb316e74ab1c884bdae20"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$krb5asrep\\$1\\$[^$]+\\$[^$]+\\$[a-f0-9]{32}\\$[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39200,
+				"extended": false,
+				"name": "Kerberos 5 AS-REP etype 1",
+				"samples": [
+					"$krb5asrep$1$user$realm$a8bece37ee9e682bd37952f99c5df055$5a9bac2e1d9f689f507266ca6b4ef13ee73c7129ed9437634938a2acc624d50ae038ccb4d0903601e792279f14e019175a51e6c3c17dce7ed213111d85fb82df9e299f72d1cd06d4b5cf9bd0cf7f1f92b8477f0da117f12de55d530a4a1eab3e8b9b4fcef3aafeb56fbf6916d8cce0f44a20e3b9458fb14fbfbb472fb947f86128970423d27d7149a937ed72e0984eaef795543dd198b39a7f871128daf111a47c4f4be353197842e9e1d956acc7dabf40dc1816b738d49a74ce452850e3c6018a9a31232926ac153b670a0107c6d25e52f7666e21d044cf8f3aafcf97811053"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$krb5pa\\$1\\$[^$]+\\$[^$]+\\$[a-f0-9]{32}\\$[a-f0-9]{32,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39300,
+				"extended": false,
+				"name": "Kerberos 5 AS-REQ Pre-Auth etype 1",
+				"samples": [
+					"$krb5pa$1$user$realm$d14232b792340ad0602eb4be61e1d559$52b90599796726835e3562f6ad2f9c840d0978312ddd5317"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$krb5pa\\$23\\$[^$]+\\$[^$]+\\$[a-f0-9]{32}\\$[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39400,
+				"extended": false,
+				"name": "Kerberos 5 AS-REQ Pre-Auth etype 23 (NT)",
+				"samples": [
+					"$krb5pa$23$user$realm$b3515d146dc326af0fd885c8079207ba$36a581548d55c65278ca30d2189c106176015a8e2c04145a6d91b736a387a9f5f8a245d3"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$o5logon\\$[a-f0-9]{96}\\*[a-f0-9]{20}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40008,
+				"extended": false,
+				"name": "Oracle o5logon (AUTH_SESSKEY padding check)",
+				"samples": [
+					"$o5logon$22E8FA41826608560F0B2A713724689F3D28640577B511B9C36178418C138210D820F7800C14C579D5094F4BBB0E0EBD*A0F9FC5E0D992692AA35"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$androidfde\\$\\d+\\$\\d+\\$\\d+\\$\\d+\\$[a-f0-9]{32}\\$[a-f0-9]{32}\\$[a-f0-9]{512,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44000,
+				"extended": false,
+				"name": "Android FDE >= 4.4 (scrypt)",
+				"samples": [
+					"$androidfde$2$32768$8$2$13371337133713371337133713371337$5dd21c96b437d15ee0872e036b10e9f2$feb569167b96053827662d19c67a1148c7f2ff9315cc0b5f9bf3ccb44571df0d749937d324f587e78d2c1df93b5c5ac1a46bea30d0cd5841caf5f00fa203ce1b407ed0bce9c65d7b6546e697efdf8b5c95bc8fc845b3221dd76a6e1e9be09c633b714fae535d3349f56ed56db9a6ceb92fef6714b8addecfd6964b18a396ee53a757fc5c73a42efafd76bd3d093986f27053d363e7534fd0327908a9031b12c07f5cd2c2b2f0ead2a639e992d31bdda60e018c9d16d5cb3ee058dcf9500bd007e3145785405c8bacbfa93c5c89b324e0176a94e312d864806af435c4c34d74fcfddc68af960caeaa6f51e1f6ffd577602066c53c3f8e5195b4c12b32108da6fdd0498ba6c50a66887664dc6394aa572067964eb84a7e93053b8f6dff41a2b3ff84a68da645ba70890d7b570b51f2cfef51d2b94088d672de0193d2232838623f3da8022128f9ef67e28926c1921731a81daa6832b54fee6683dd3b9ac145e1a1e27cc925062861664e38b51f30bcc61a41f7f44837f83fbeb5736c4cdf570592e6d76655cf350a41d09cc6e7b729d240f93a9ed1ba78566c017427058b631ff8f4f4b7bc1d81853ae04ea5a3013f8eeacb5bfea49310aa5f8c15630c7907b3109b9830c0f0f9e70c3e5234356a293df0d6ea48038e460d0e9235cdded3384fde87d0d0ace000dcebd151b016eab80935bfc043b5e059e688462b6fb34d737b8f19700ad4f0728992a95e0b29e02574b0847d202a87d2053404b5b65700ce94294aa5be64a6c27953cd0360d841516904daea8a0a96f0d330c04adad1a0c650f84d335ee004dce1e90f63b3147e678958d098a1a5fa4a40e505986bfe5761ffe21a36ea63a4026d7794194f585c37be3e0a6e3fe2d800a450c7166fc5d83d5543e573c673844121d92e26d8766b0c7ccf87dd64031dd9eff9829276142e3f91f0b617ef1a3ffcb9310326d7f78196ecacedeeebde0ed459cf296297001be38956cfe5cbedc5ee4a6ad32a01ce0c2f61fd58f1e39456aae45839556148ca516c3b0a0b56e8beab7088d7deb134f49814547f1f173d5c79f684a4c2ecf2cf05f01ab93df79f0bff5f64ce33bb5ca71b58da30a8a7d8dcea51eae887b6da630473bab5a7a92d464c9343efe5687f1c6a472f50a45d6e292b8c7906eaf70939cdab77701ee3178e8f61efeaf58da092de535ddd844b3f02c458a77cca1f3a6c64d636b4ae82695d1a457bf70f74281f3887056c3138f3bbf52c732d7d33959f47bb55d22b0ba6b2ea72b2e614f20903b2655f1c4b57091064da7594d3f4d70c9c98c7a5b36afb284186e7eecf60be532ef6ec728b413a6732c89cc520591747c023ca9e1a06dcbf1ba4c5a03293086fc4aed6ac9056c56bf6e94e2d54e11299d9ba33767cdc540eed589f62f9d6712d7687be4f43119362ff939bbea6c30e9653048fc0f27d91370858cddea4507f2935705520fce952335fcc902d3e803f9498488d33d2b10d12032b912b4a769a121e47a1e24d65bef566e9f213dc15cbb8615f6db7499298b4f2506a644f9354ef6db0c7247144b2efbd059db953365ec01d679fcfc4b11601400952770b449e79af50ae7672f06ac0b7a849b69ae99b238739e88fe0450f3aff0edc19751492af4dac1fa77566c4a32b26f24837a22e067d146dd2bb2950d870fb3c934a50b898f7bdab6c5131b8bd1907b8617fa92f0c8ea06b0818e3abdd91f43da37bea038208f68cc2a6a276db491b007f236c5b5f905ac7fc13610ed2c4a60182921cdd634262424f5d52d732babbcb93b7f4c8b34fb7eeef73270dd6e53475e0c3bc18acec920622c7813abe23d6af1bfbee44229138b4da8102a252673aa903a7034f32ca8069ff0cea4793b5c67c0a3453e56f04717600d579737836ce7bac32f5528414bf85c57dae5e9f0669c7dc32d169a4aec11a5ba9688bbfa59b1cf30dbe9c699b1a0939217547174629a0947b61e685eaeeed2cb2647d2a90c647b75b300f40ab41e0586a9163c61ce56fadad90293be016d43c4d4b37308afa301087b6142ff320f9ca509c78029906310d3f964a5b2d103a0eee815c114e3ca2ddd304af55dd592e9a43c6b898736c6f3ee0d3f51da52ae75ae115f8284148ef27c98638c91bc521704cd819bcd96f1625157e5116e71a45"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$androidfde\\$\\d+\\$\\d+\\$\\d+\\$\\d+\\$[a-f0-9]{32}\\$[a-f0-9]{64}\\$[a-f0-9]{128,}\\$[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44100,
+				"extended": false,
+				"name": "Android FDE >= 5.0 (scrypt, keymaster RSA)",
+				"samples": [
+					"$androidfde$5$32768$8$2$13371337133713371337133713371337$c671211ebeebd2e4e11fa8e4dc64ecb1b3ec2dffe70775bfb88790fb41d422bf$afbe0089c719a57972e83c1f2c48fea06e4ad9b9297f435bc715c418fe9edf2dc2a4d346aeaff6062f97ce74d77470b4ace6ba75a4ba744267d66b71983e07cc3187c92b539cb766bbf31f04d29f4f868b210289099d6e408051a3d5c7367c44eb175075ee75ff752975b8607dfea60fde890fcb3626343fcd812c4347cc66b7925afda94083d9add37dfc65b2584fd61b891303153c2bd6909162c46ffd2c5c9207d4e56278cb4127828a7342f8ed408f447e8804499b5295ed15186b35fcb19840bac2fbda66a2815145213adc786a606f8bf36c0c90b0828f9498d376241eec0f2ddf61e312f55785b88e33c98a1fa65872bcced915f23a5b4d69e9093815$0f60ce2dc03b1d887cd6570a7846d3e728778ac941d915c5166cf069aa802ef1d3663669a938130c740631e5f60385a83db7fbe976f66cdd71b628d53a17f57937fd548c62c6e4228c8047fed54a64fc5638d77eb3d56f941bd669027829eba2613afb4ab288e747728f0f48fc4577f50c094cd540a203b0f093e4d2675a3ac3a0a25ed46039f66cbf2f79e3d4cc016307c12c0b1a0e10505645e1d05f94bcd311f452f70a0e8de7b3b9003271a57dc774fc7095147a7a50eed342f0f66c4b922dbb645cc0e40158e977e4321ca3e9597bce625f33cb5ed98d41cb9afd708cfa5f07fb83a011416b6d9ce5f707d5c301d400a0121598b984bfd432e42b2fc561"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sollet\\$\\d+\\*[a-f0-9]{32}\\*[a-f0-9]{48}\\*[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44200,
+				"extended": false,
+				"name": "Sollet Wallet (PBKDF2-SHA256, XSalsa20)",
+				"samples": [
+					"$sollet$100000*1bdaf6076a6cff7638bafcf50de39df3*d6ea195008ba3f4b5b11643351a30fc68d291e9df1bbdb62*e7987ba8546dd7e41b5b62f95429d33b"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A6P[a-km-zA-HJ-NP-Z1-9]{56}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44300,
+				"extended": false,
+				"name": "Bitcoin BIP38 Private Key (no EC multiply)",
+				"samples": [
+					"6PYWpAH8W1hiFNRSPh7zWc1oD6LbAhk2JqdQMBfn57JDCABLnnsghkwzL8"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$tezos\\$\\d+\\*\\d+\\*[a-z ]+\\*[^*]+\\*tz[123][a-zA-Z0-9]{33}\\*[a-f0-9]{44}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44500,
+				"extended": false,
+				"name": "Tezos Presale Wallet (PBKDF2-SHA512, ed25519)",
+				"samples": [
+					"$tezos$1*2048*legal winner thank year wave sausage worth useful legal winner thank year wave sausage worth useful legal winner thank*hashcat.research@example.com*tz1fSt5Pn9KpiBk9KBagBhHETDXNgtU5Y2wT*a19fd946bf736f513f29013aa183775634dcf3002285"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$bfe\\$\\d+\\$\\d+\\$[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44800,
+				"extended": false,
+				"name": "bcrypt file encryption (.bfe)",
+				"samples": [
+					"$bfe$0$1$3df99b78ab57b6bebdf53f2b66b69c0b"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$subwallet\\$\\d+,\\d+,\\d+\\$[a-z0-9+/=]+\\$[a-z0-9+/=]+\\$[a-z0-9+/=]+\\$[a-z0-9+/=]+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 45600,
+				"extended": false,
+				"name": "SubWallet / polkadot-js keyring (scrypt + XSalsa20-Poly1305)",
+				"samples": [
+					"$subwallet$131072,8,1$jyLMQ5+FCfziqZEecYltDckmEuop4wdNrHEerHHR5DI=$TRHbWLheBcbuKWumAE+kH6s3wbqi1yOs$sM0NRnurOEjqqzkopqYOiw==$mSz/xDAIsYBduR8CMkrGAkiWLxvcI68aVoc2+rE74vUZ76RlLqhZxgQOYBTqmzoPDrPx8uIQBWKpUJqCBj/Alhjr+XBRH7UDMeslFTisoiTQN3LXfta/MV+K+R9H69C7eYOXtzEuJfTNSSQmmTKzNoobm0t4"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$jaxx\\$[a-z0-9+/=]+\\$[a-z0-9+/=]+\\$[a-z0-9+/=]+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 45700,
+				"extended": false,
+				"name": "Jaxx Liberty Wallet (PBKDF2-SHA256 5000, AES-256-GCM)",
+				"samples": [
+					"$jaxx$RO5HkXu2IErJqz1A$EJWUYIGocRBO94iC$3rPAO6UiOqneokSBy/FDtg4vL7q4ZlXvll9fiA9OwVYw/2W5q/z/UzGO7prxA1J5"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$brave\\$\\*\\d+\\*[a-f0-9]{64}\\*[a-f0-9]{16,}\\*[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 45800,
+				"extended": false,
+				"name": "Brave Wallet (PBKDF2-HMAC-SHA256, AES-256-GCM-SIV)",
+				"samples": [
+					"$brave$*310000*101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f*a0a1a2a3a4a5a6a7a8a9aaab*0f8b91de5a7f678b135ccaaa6741ebe88a01ef2917661e3c2226fe206e54f1406aa1a95b40a49485f40efe062876dfd375a42f3cbc450ad8e4d2ac34cc112df809d0c5960fb4dfefb2107c5768096da195742875fd024a3df25cbb"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sparrow\\$\\d+\\$[a-f0-9]{32}\\$[a-f0-9]{16}\\$[a-f0-9]{64,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 45900,
+				"extended": false,
+				"name": "Sparrow Wallet (SPRW1, Argon2id 256MiB + XTS-AES-128)",
+				"samples": [
+					"$sparrow$1$000102030405060708090a0b0c0d0e0f$6dd10019cd94e71b$6927a10c68444e53ea27012e81376ad9980139af764f9e6156273ed98b153346ecef740804dd6acdbb4367549f615ac276057863204043484521a8901dba2b09"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$phantom\\$s\\*\\d+\\*\\d+\\*\\d+\\*[a-z0-9+/=]+\\*[a-z0-9+/=]+\\*[a-z0-9+/=]+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 46000,
+				"extended": false,
+				"name": "Phantom Wallet (scrypt + XSalsa20-Poly1305)",
+				"samples": [
+					"$phantom$s*4096*8*1*obLD1OX2BxgpOktcbX6PkA==*AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcY*ETbq2mlmAglcsIWoGP0Eq8jVgZh7+6bAXSTBepuwX0lfZrRrOh5ZjUFhdbwmnW6e"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$phantom\\$p\\*\\d+\\*[a-z0-9+/=]+\\*[a-z0-9+/=]+\\*[a-z0-9+/=]+\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 46001,
+				"extended": false,
+				"name": "Phantom Wallet (PBKDF2-HMAC-SHA256 + XSalsa20-Poly1305)",
+				"samples": [
+					"$phantom$p*10000*Dx4tPEtaaXiHlqW0w9Lh8A==*+Pf29fTz8vHw7+7t7Ovq6ejn5uXk4+Lh*KOgDlXq//jOK4n5cQ2P3+jU2h3IGxnAZY3StYXHN+cZ+4ixroBn0qP6EujCV4FJe"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$sbv1\\$[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 46002,
+				"extended": false,
+				"name": "Lace Wallet (SBV1, Argon2id + ChaCha20-Poly1305)",
+				"samples": [
+					"$sbv1$534256310011223344556677889900aabbccddee1100223344556677889900aabbccddeecafebabedeadbeef01020304f9c0e959b951b852bd88cba6e0f947a788fe1382e5847680c22d30f29c1dcbe25188f05fecb37077f06e2eab0c546440"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$emip3\\$\\d+\\$[a-f0-9]{128,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 46003,
+				"extended": false,
+				"name": "Cardano EMIP-003 Wallet (PBKDF2-HMAC-SHA512, ChaCha20-Poly1305)",
+				"samples": [
+					"$emip3$19162$decafbaddecafbaddecafbaddecafbaddecafbaddecafbaddecafbaddecafbad0102030405060708090a0b0ce2557667591699504ab20f550ecec86001f078574c2beefeebeff381cd389c55f2ecebc205c359ffc946805819edf8f5"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$osdp\\$[a-f0-9]{16}\\*[a-f0-9]{16}\\*[a-f0-9]{32,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 47000,
+				"extended": false,
+				"name": "OSDP Secure Channel (SCBK)",
+				"samples": [
+					"$osdp$a1b2c3d4e5f60718*2938475665748392*aaded62fb4904de06dbed43707000006"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$osdp-mk\\$[a-f0-9]{16}\\*[a-f0-9]{16}\\*[a-f0-9]{16}\\*[a-f0-9]{32,}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 47001,
+				"extended": false,
+				"name": "OSDP Secure Channel (MK)",
+				"samples": [
+					"$osdp-mk$8a7b6c5d4e3f2011*a1b2c3d4e5f60718*2938475665748392*acd2932505f588e1d6bbbd3eda20100b"
 				]
 			}
 		]
