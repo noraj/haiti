@@ -2018,6 +2018,48 @@
 		]
 	},
 	{
+		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39500,
+				"extended": false,
+				"name": "xxHash64",
+				"samples": [
+					"b24dc231fe18562d:0123456789abcdef"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-f0-9]{8}:[a-f0-9]{8}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39600,
+				"extended": false,
+				"name": "xxHash32",
+				"samples": [
+					"df7c3631:89abcdef"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44400,
+				"extended": false,
+				"name": "Jenkins lookup8",
+				"samples": [
+					"cfb3d23ad3be63d2:0123456789abcdef"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A[a-f0-9]{32}:.{3}\\Z",
 		"modes": [
 			{
