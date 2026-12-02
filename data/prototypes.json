@@ -3224,6 +3224,20 @@
 		]
 	},
 	{
+		"regex": "\\A[a-f0-9]{64}:[a-z0-9+/=]*\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 20712,
+				"extended": true,
+				"name": "RSA Security Analytics / NetWitness (sha256)",
+				"samples": [
+					"6F48F44C46F5ADC534597687B086278F0AAF7D262ADDB3978562A7D55BBDF467:MDAwMzY1NzYwODI4MQ=="
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\Asha256\\$[a-z0-9]+\\$[a-f0-9]{64}\\Z",
 		"modes": [
 			{
