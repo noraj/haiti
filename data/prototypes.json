@@ -8260,7 +8260,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$luks\\$1\\$(?:(?:sha1|sha256|sha512)\\$(?:aes|serpent|twofish|blowfish)|ripemd160\\$(?:aes|serpent|twofish))\\$[a-z0-9:-]{9,16}\\$(?:128|256|512)\\$\\d{1,10}\\$[a-f0-9]{64}\\$(?:[a-f0-9]{1000}){128,512}\\$[a-f0-9]{1024}\\Z",
+		"regex": "\\A\\$luks\\$1\\$(?:(?:sha1|sha256|sha512)\\$(?:aes|serpent|twofish|blowfish)|ripemd160\\$(?:aes|serpent|twofish|blowfish))\\$[a-z0-9:-]{9,16}\\$(?:128|256|512)\\$\\d{1,10}\\$[a-f0-9]{64}\\$(?:[a-f0-9]{1000}){128,512}\\$[a-f0-9]{1024}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8351,6 +8351,12 @@
 				"hashcat": 29543,
 				"extended": false,
 				"name": "LUKS v1 (RIPEMD-160 + Twofish)"
+			},
+			{
+				"john": null,
+				"hashcat": 29544,
+				"extended": false,
+				"name": "LUKS v1 RIPEMD-160 + Blowfish"
 			}
 		]
 	},
