@@ -8524,5 +8524,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$pkzip-stream\\$\\*[a-f0-9]\\*[a-f0-9]{1,16}\\*[a-f0-9]{1,16}\\*[a-f0-9]{1,16}\\*[a-f0-9]{8}\\*[a-f0-9]{2}\\*[a-f0-9]{24,512}\\*-\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 17240,
+				"extended": false,
+				"name": "PKZIP (Streaming)",
+				"samples": [
+					"$pkzip-stream$*0*0*5a*4e*c7da6c5b*c7*963adfae487332dce29a57023cf0bc4b9e4d1273142a8c580c7212de0ec7dc414e7e5f6b09e2e0f0bb7bedb35cb5cd3c62668ea2257c89c96c221a8068db1c001f90341405a2b38794c204c11956b9a676bf465416d53a119039*-"
+				]
+			}
+		]
 	}
 ]
