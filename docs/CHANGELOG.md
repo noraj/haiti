@@ -54,6 +54,7 @@
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
   - xxHash32, xxHash64, Jenkins lookup8 [#298][#298]
+  - Tiger-192,4 and 3DES (2 key) [#298][#298]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]

@@ -2060,6 +2060,34 @@
 		]
 	},
 	{
+		"regex": "\\A[a-f0-9]{48}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40176,
+				"extended": false,
+				"name": "Tiger-192,4",
+				"samples": [
+					"4244ab3f72b7b80fc49b54a4c01fadf87c255c674c850a67"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 14300,
+				"extended": false,
+				"name": "3DES (2 key)",
+				"samples": [
+					"eeb9b9f804ecd15d:7428288455525516"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A[a-f0-9]{32}:.{3}\\Z",
 		"modes": [
 			{
