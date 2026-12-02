@@ -3065,7 +3065,7 @@
 		]
 	},
 	{
-		"regex": "\\A@S(?:,\\d+)?@[A-Za-z0-9+/=]{64,100}@[A-Za-z0-9+/=]{16,60}\\Z",
+		"regex": "\\A@S(?:,\\d+)?@[a-z0-9+/=]{64,100}@[a-z0-9+/=]{16,60}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -3703,6 +3703,20 @@
 				"name": "Simpla CMS - md5($salt.$pass.md5($pass))",
 				"samples": [
 					"86d173f13213d1e48bce9647bdc306d5:8e86a279d6e182b3c811c559e6b15484"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$stellar\\$[a-z0-9+/=]{24}\\$[a-z0-9+/=]{16}\\$[a-z0-9+/=]{96}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 25500,
+				"extended": false,
+				"name": "Stargazer Stellar Wallet XLM",
+				"samples": [
+					"$stellar$YAlIJziURRcBEWUwRSRDWA==$EutMmmcV5Hbf3p1I$rfSAF349RvGKG4R4Z2VCrH9WjNEKjbJa9hpOja9Yn8MwXruuFEMtw47HPn9CYj+JJ5Rb4Z87Wejj1c4fqpbMZHFOnqtQsVAr"
 				]
 			}
 		]
@@ -5474,7 +5488,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$metamaskMobile\\$(?:rounds=\\d+\\$)?[A-Za-z0-9+/=]{0,60}\\$[a-f0-9]{32}\\$[A-Za-z0-9+/=]{44}\\Z",
+		"regex": "\\A\\$metamaskMobile\\$(?:rounds=\\d+\\$)?[a-z0-9+/=]{0,60}\\$[a-f0-9]{32}\\$[a-z0-9+/=]{44}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -6271,7 +6285,7 @@
 		]
 	},
 	{
-		"regex": "\\A[^=]{1,128}=[A-Za-z0-9+/_-]{1368}--[a-f0-9]{64}\\Z",
+		"regex": "\\A[^=]{1,128}=[a-z0-9+/_-]{1368}--[a-f0-9]{64}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8340,7 +8354,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$luks\\$1\\$\\d+\\$[a-f0-9]+\\$\\d+\\$[a-zA-Z0-9+/]+={0,2}\\Z",
+		"regex": "\\A\\$luks\\$1\\$\\d+\\$[a-f0-9]+\\$\\d+\\$[a-z0-9+/]+={0,2}\\Z",
 		"modes": [
 			{
 				"john": "luks",
@@ -8368,7 +8382,7 @@
 		]
 	},
 	{
-		"regex": "\\A(?:P![A-Za-z0-9_-]{118}|P![A-Za-z0-9_-]{139})\\Z",
+		"regex": "\\A(?:P![a-z0-9_-]{118}|P![a-z0-9_-]{139})\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8419,7 +8433,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$sspr\\$2\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{40}\\Z",
+		"regex": "\\A\\$sspr\\$2\\$100000\\$[a-z0-9./=]{32}\\$[a-f0-9]{40}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8433,7 +8447,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$sspr\\$3\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{64}\\Z",
+		"regex": "\\A\\$sspr\\$3\\$100000\\$[a-z0-9./=]{32}\\$[a-f0-9]{64}\\Z",
 		"modes": [
 			{
 				"john": null,
@@ -8447,7 +8461,7 @@
 		]
 	},
 	{
-		"regex": "\\A\\$sspr\\$4\\$100000\\$[A-Za-z0-9./=]{32}\\$[a-f0-9]{128}\\Z",
+		"regex": "\\A\\$sspr\\$4\\$100000\\$[a-z0-9./=]{32}\\$[a-f0-9]{128}\\Z",
 		"modes": [
 			{
 				"john": null,
