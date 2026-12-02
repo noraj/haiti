@@ -3983,6 +3983,20 @@
 		]
 	},
 	{
+		"regex": "\\AS:\"Config Passphrase\"=02:[a-f0-9]{96,224}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 31400,
+				"extended": false,
+				"name": "SecureCRT MasterPassphrase v2",
+				"samples": [
+					"S:\"Config Passphrase\"=02:ded7137400e0a1004a12f1708453968ccc270908ba02ab0345c83690d1de3d9937587be66ad2a7fe8cc6cb16ecff02e61ac05e09d4f49f284efd24f6b16d6ae3"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A\\$sha1\\$\\d+\\$[a-z0-9\\/.=]{0,64}\\$[a-z0-9\\/.=]{28}\\Z",
 		"modes": [
 			{

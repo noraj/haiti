@@ -48,6 +48,7 @@
   - RACF KDFAES [#277][#277]
   - RC4 40/72/104-bit DropN [#277][#277]
   - RSA Security Analytics / NetWitness (sha256) [#277][#277]
+  - SecureCRT MasterPassphrase v2 [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]
