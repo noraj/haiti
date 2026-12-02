@@ -53,6 +53,7 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - Kerberos 5 TGS-REP etype 1 [#298][#298]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]
@@ -119,6 +120,7 @@
 [#272]:https://github.com/noraj/haiti/pull/272
 [#273]:https://github.com/noraj/haiti/pull/273
 [#277]:https://github.com/noraj/haiti/pull/277
+[#298]:https://github.com/noraj/haiti/issues/298
 
 ## [4.0.0]
 
