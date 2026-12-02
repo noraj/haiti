@@ -8524,5 +8524,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$openssl\\$\\d\\$\\d\\$\\d{1,2}\\$[a-f0-9]{16}\\$[a-f0-9]{32,64}\\$(?:0\\$\\d{2,3}\\$[a-f0-9]{32,512}|1)\\$\\d(?:\\$[^\\r\\n]{1,255})?\\Z",
+		"modes": [
+			{
+				"john": "openssl-enc",
+				"hashcat": 2300,
+				"extended": false,
+				"name": "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
+				"samples": [
+					"$openssl$0$2$8$104b209a894f6f85$b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$0$64$b02c988ebdb3ab5fd68a946d97e5e13bc451abfcc9af6a383398c499ca894175b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$1$hashcat"
+				]
+			}
+		]
 	}
 ]
