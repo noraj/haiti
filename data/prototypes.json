@@ -8524,5 +8524,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$gpg\\$\\*0\\*\\d{2,4}\\*[a-f0-9]{80,3072}\\*3\\*18\\*8\\*9\\*\\d{1,8}\\*[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": "gpg",
+				"hashcat": 17070,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-256($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*74*cf40ad9955f776b5fdca1d01bc537d52e9686708c76a659f8082eafc790ddcb493c5d7f162dd87a7947ad2712a44b013ac678bac757c29654bdb36ea191cb4676e15140ffc73de36aaac*3*18*8*9*65011712*a743336030810e94"
+				]
+			}
+		]
 	}
 ]
