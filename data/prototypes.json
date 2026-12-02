@@ -8524,5 +8524,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$dmg\\$2\\*\\d{1,2}\\*[a-f0-9]{40}\\*\\d{2}\\*[a-f0-9]{64}\\*\\d{2}\\*[a-f0-9]{96,128}\\*\\d{1,10}\\*\\d{1,4}\\*[a-f0-9]{2,16384}\\*(?:0|1\\*[a-f0-9]{8192})\\*\\d{1,8}\\Z",
+		"modes": [
+			{
+				"john": "dmg",
+				"hashcat": 38301,
+				"extended": false,
+				"name": "Apple DMG (encrcdsa v2, PBKDF2-HMAC-SHA1 + 3DES key)",
+				"samples": [
+					"$dmg$2*20*d5a8b5c49c9e5c2f0f2f6e1d4c3b2a1908f7e6d5*32*0123456789abcdef000000000000000000000000000000000000000000000000*48*a1933cbe0c2e058e2cb461699cf4ca28e356eedeba184f0c97e483212662157f6c6e2cbbd3c5fcdb79e89605e6b0ca2f*1*16*913bbac2f8cef4efe5cddb4fc0c74068*0*1000"
+				]
+			}
+		]
 	}
 ]
