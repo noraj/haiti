@@ -52,6 +52,7 @@
   - Simpla CMS [#277][#277]
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
+  - WBB4 (Woltlab Burning Board) [#277][#277]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]

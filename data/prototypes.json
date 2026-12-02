@@ -1923,6 +1923,15 @@
 				"name": "Woltlab Burning Board 4.x"
 			},
 			{
+				"john": null,
+				"hashcat": 33800,
+				"extended": false,
+				"name": "WBB4 (Woltlab Burning Board) [bcrypt(bcrypt($pass))]",
+				"samples": [
+					"$2a$08$hashcatohohohohohohohegk6PN.SFkoXxDIkacAGKFN9AF8nx.Hi"
+				]
+			},
+			{
 				"john": "bcrypt",
 				"hashcat": 3200,
 				"extended": false,
