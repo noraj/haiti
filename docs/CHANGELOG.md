@@ -8,6 +8,41 @@
     - parallel-2.1.0 requires ruby version >= 3.3
 - **Additions**:
   - Add hash file input support [#267][#267]
+  - Android FDE >= 4.4 (scrypt) [#298][#298]
+  - Android FDE >= 5.0 (scrypt, keymaster RSA) [#298][#298]
+  - Apple DMG (cdsaencr v1, PBKDF2-HMAC-SHA1 + 3DES key wrap) [#298][#298]
+  - Apple DMG (encrcdsa v2, PBKDF2-HMAC-SHA1 + 3DES key) [#298][#298]
+  - bcrypt file encryption (.bfe) [#298][#298]
+  - BestCrypt Container (.jbc), SHA-256 + AES-CBC [#298][#298]
+  - BestCrypt Container (.jbc), SHA-256 + AES-XTS [#298][#298]
+  - BestCrypt Container (.jbc), SHA-512 [#298][#298]
+  - BestCrypt Container (.jbc), Whirlpool-512 [#298][#298]
+  - BIP39 Seed Recovery (ASCII, P2SH/P2PKH/P2WPKH) [#298][#298]
+  - Bitcoin BIP38 Private Key (no EC multiply) [#298][#298]
+  - BitGo Wallet Key (sjcl, AES-CCM) [#298][#298]
+  - Block.io Wallet Key (Secret PIN) [#298][#298]
+  - Brave Wallet (PBKDF2-HMAC-SHA256, AES-256-GCM-SIV) [#298][#298]
+  - Cardano Daedalus Wallet (Byron era, spending password) [#298][#298]
+  - Cardano EMIP-003 Wallet (PBKDF2-HMAC-SHA512, ChaCha20-Poly1305) [#298][#298]
+  - Copay Wallet Backup (sjcl, AES-CCM) [#298][#298]
+  - Dashlane (legacy, local master password) [#298][#298]
+  - Dogechain.info Wallet (AES-GCM) [#298][#298]
+  - EncFS (AES) [#298][#298]
+  - gocryptfs [#298][#298]
+  - GPG (AES-256 (SHA-1($pass)), Symmetric, MDC) [#298][#298]
+  - GPG (AES-256 (SHA-256($pass)), Symmetric, MDC) [#298][#298]
+  - GPG (AES-256 (SHA-512($pass)), Symmetric, MDC) [#298][#298]
+  - Hashids (salt search) [#298][#298]
+  - IKE-PSK SHA256 [#298][#298]
+  - Jaxx Liberty Wallet (PBKDF2-SHA256 5000, AES-256-GCM) [#298][#298]
+  - Kerberos 5 AS-REP etype 1 [#298][#298]
+  - Kerberos 5 AS-REQ Pre-Auth etype 1 [#298][#298]
+  - Kerberos 5 AS-REQ Pre-Auth etype 23 (NT) [#298][#298]
+  - Kerberos 5 AS-REQ Pre-Auth etype 3 [#298][#298]
+  - Kerberos 5 TGS-REP etype 1 [#298][#298]
+  - Lace Wallet (SBV1, Argon2id + ChaCha20-Poly1305) [#298][#298]
+  - LUKS v1 (RIPEMD-160 + Blowfish) [#298][#298]
+  - MetaMask Wallet (short hash, 32 byte vault) [#298][#298]
   - Microsoft SNTP [#227][#227] [#272][#272]
   - Ansible Vault [#273][#273]
   - CubeCart [#227][#227]
@@ -31,6 +66,20 @@
   - GPG (CAST5 (SHA-1($pass))) [#227][#227]
   - GPG (AES-OCB-128 (SHA-1($pass))) [#227][#227]
   - Empire CMS (Admin password) [#227][#227]
+  - OpenSSL enc (AES-CBC, EVP_BytesToKey) [#298][#298]
+  - Oracle o5logon (AUTH_SESSKEY padding check) [#298][#298]
+  - OSDP Secure Channel (MK) [#298][#298]
+  - OSDP Secure Channel (SCBK) [#298][#298]
+  - Phantom Wallet (PBKDF2-HMAC-SHA256 + XSalsa20-Poly1305) [#298][#298]
+  - Phantom Wallet (scrypt + XSalsa20-Poly1305) [#298][#298]
+  - PKZIP (Streaming) [#298][#298]
+  - PuTTY Private Key (PPK) v2, AES-256-CBC [#298][#298]
+  - PuTTY Private Key (PPK) v3, Argon2 + AES-256-CBC [#298][#298]
+  - Sollet Wallet (PBKDF2-SHA256, XSalsa20) [#298][#298]
+  - Sparrow Wallet (SPRW1, Argon2id 256MiB + XTS-AES-128) [#298][#298]
+  - SubWallet / polkadot-js keyring (scrypt + XSalsa20-Poly1305) [#298][#298]
+  - Tezos Presale Wallet (PBKDF2-SHA512, ed25519) [#298][#298]
+  - TronLink Wallet (PBKDF2-HMAC-SHA512, AES-256-CTR) [#298][#298]
   - Wordpress bcrypt(hmac-sha384($pass)) [#277][#277]
   - Domain Cached Credentials (DCC), MS Cache (NT) [#227][#227]
   - Domain Cached Credentials 2 (DCC2), MS Cache 2, (NT) [#227][#227]
@@ -53,7 +102,10 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - xchain-crypto Keystore (THORChain, THORSwap) [#298][#298]
 - **Enhancements**:
+  - monero Wallet
+    - Add HC support [#298][#298]
   - yescrypt
     - Add HC support [#277][#277]
   - gost-yescrypt
@@ -119,6 +171,7 @@
 [#272]:https://github.com/noraj/haiti/pull/272
 [#273]:https://github.com/noraj/haiti/pull/273
 [#277]:https://github.com/noraj/haiti/pull/277
+[#298]:https://github.com/noraj/haiti/issues/298
 
 ## [4.0.0]
 
