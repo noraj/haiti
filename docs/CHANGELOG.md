@@ -7,6 +7,7 @@
     - Ruby 3.2 is ([EOL](https://www.ruby-lang.org/en/downloads/branches/))
     - parallel-2.1.0 requires ruby version >= 3.3
 - **Additions**:
+  - BestCrypt Container (.jbc), SHA-512 (Hashcat 37902) (#298)
   - Add hash file input support [#267][#267]
   - Microsoft SNTP [#227][#227] [#272][#272]
   - Ansible Vault [#273][#273]
