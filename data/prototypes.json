@@ -258,6 +258,33 @@
 				"samples": [
 					"65c1f848fe38cce6:4260950400318054"
 				]
+			},
+			{
+				"john": null,
+				"hashcat": 39500,
+				"extended": false,
+				"name": "xxHash64",
+				"samples": [
+					"b24dc231fe18562d:0123456789abcdef"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 44400,
+				"extended": false,
+				"name": "Jenkins lookup8",
+				"samples": [
+					"cfb3d23ad3be63d2:0123456789abcdef"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 14300,
+				"extended": false,
+				"name": "3DES (2 key)",
+				"samples": [
+					"eeb9b9f804ecd15d:7428288455525516"
+				]
 			}
 		]
 	},
@@ -1652,12 +1679,13 @@
 			},
 			{
 				"john": null,
-				"hashcat": null,
+				"hashcat": 40176,
 				"extended": false,
 				"name": "Tiger-192 (4 rounds)",
 				"samples": [
 					"8bdfc06464be0d412d8896dc768941de514d9dfc5117649a",
-					"8773d6449a517e9edad0dcaea8340b1974132b8e27415a33"
+					"8773d6449a517e9edad0dcaea8340b1974132b8e27415a33",
+					"4244ab3f72b7b80fc49b54a4c01fadf87c255c674c850a67"
 				]
 			}
 		]
@@ -2018,20 +2046,6 @@
 		]
 	},
 	{
-		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
-		"modes": [
-			{
-				"john": null,
-				"hashcat": 39500,
-				"extended": false,
-				"name": "xxHash64",
-				"samples": [
-					"b24dc231fe18562d:0123456789abcdef"
-				]
-			}
-		]
-	},
-	{
 		"regex": "\\A[a-f0-9]{8}:[a-f0-9]{8}\\Z",
 		"modes": [
 			{
@@ -2041,48 +2055,6 @@
 				"name": "xxHash32",
 				"samples": [
 					"df7c3631:89abcdef"
-				]
-			}
-		]
-	},
-	{
-		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
-		"modes": [
-			{
-				"john": null,
-				"hashcat": 44400,
-				"extended": false,
-				"name": "Jenkins lookup8",
-				"samples": [
-					"cfb3d23ad3be63d2:0123456789abcdef"
-				]
-			}
-		]
-	},
-	{
-		"regex": "\\A[a-f0-9]{48}\\Z",
-		"modes": [
-			{
-				"john": null,
-				"hashcat": 40176,
-				"extended": false,
-				"name": "Tiger-192,4",
-				"samples": [
-					"4244ab3f72b7b80fc49b54a4c01fadf87c255c674c850a67"
-				]
-			}
-		]
-	},
-	{
-		"regex": "\\A[a-f0-9]{16}:[a-f0-9]{16}\\Z",
-		"modes": [
-			{
-				"john": null,
-				"hashcat": 14300,
-				"extended": false,
-				"name": "3DES (2 key)",
-				"samples": [
-					"eeb9b9f804ecd15d:7428288455525516"
 				]
 			}
 		]

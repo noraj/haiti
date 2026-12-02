@@ -67,4 +67,22 @@ class HaitiTest < Minitest::Test
       end
     end
   end
+
+  def test_added_hashcat_modes
+    {
+      39500 => 'b24dc231fe18562d:0123456789abcdef',
+      39600 => 'df7c3631:89abcdef',
+      44400 => 'cfb3d23ad3be63d2:0123456789abcdef',
+      14300 => 'eeb9b9f804ecd15d:7428288455525516',
+      40176 => '4244ab3f72b7b80fc49b54a4c01fadf87c255c674c850a67'
+    }.each do |hashcat, sample|
+      assert_equal(1, HashIdentifier.new(sample).type.count { |mode| mode.hashcat == hashcat })
+      assert_includes(HashIdentifier.samples(hashcat), sample)
+    end
+
+    assert_includes(HashIdentifier.new('$tiger$8bdfc06464be0d412d8896dc768941de514d9dfc5117649a').type.map(&:name),
+                    'Tiger-192 (4 rounds)')
+    refute_includes(HashIdentifier.new('df7c3631.89abcdef').type.map(&:hashcat), 39600)
+    refute_includes(HashIdentifier.new('df7c3631:89abcdeg').type.map(&:hashcat), 39600)
+  end
 end
