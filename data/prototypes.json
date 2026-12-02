@@ -3694,6 +3694,20 @@
 		]
 	},
 	{
+		"regex": "\\A[a-f0-9]{32}:[a-f0-9]{1,64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 40051,
+				"extended": false,
+				"name": "Simpla CMS - md5($salt.$pass.md5($pass))",
+				"samples": [
+					"86d173f13213d1e48bce9647bdc306d5:8e86a279d6e182b3c811c559e6b15484"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A(.+\\$)?[a-z0-9\\/.+]{30}(:.+)?\\Z",
 		"modes": [
 			{
