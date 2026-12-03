@@ -10,9 +10,9 @@ GEM
   specs:
     asciidoctor (2.0.26)
     ast (2.4.3)
-    commonmarker (2.10.1)
+    commonmarker (3.0.0)
       rb_sys (~> 0.9)
-    commonmarker (2.10.1-x86_64-linux)
+    commonmarker (3.0.0-x86_64-linux)
     docopt (0.6.1)
     drb (2.2.3)
     json (3.2.0)
@@ -63,7 +63,7 @@ PLATFORMS
 DEPENDENCIES
   asciidoctor (~> 2.0)
   bundler (>= 2.1)
-  commonmarker (~> 2.10)
+  commonmarker (~> 3.0)
   docopt (~> 0.6)
   haiti-hash!
   minitest (~> 6.1)
