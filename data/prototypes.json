@@ -8524,5 +8524,19 @@
 				]
 			}
 		]
+	},
+	{
+		"regex": "\\A\\$gocryptfs\\$\\d\\*\\d\\*\\d{1,7}\\*\\d{1,3}\\*\\d{1,3}\\*[a-f0-9]{64}\\*[a-f0-9]{120,128}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 37200,
+				"extended": false,
+				"name": "gocryptfs",
+				"samples": [
+					"$gocryptfs$2*1*65536*8*1*c97f0d91b8b00afbfa3deab56ac15c028fce0d2ca6c117708c070526620bb58a*80e27fe62a19b29fbd369220e839d8311d7765ab1e06c697723814463be668f9d595cde59a98db0aa5cf61d9639bd4e65d3618a340c5edbad7095fb5a5c7df97"
+				]
+			}
+		]
 	}
 ]
