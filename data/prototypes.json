@@ -3422,6 +3422,20 @@
 		]
 	},
 	{
+		"regex": "\\A\\$krb5tgs\\$1\\$(?:[^$]{1,511}\\$[^$]{1,511}\\$[a-f0-9]{32}\\$[a-f0-9]{64,40960}|\\*[^*]{0,123}\\*\\$[a-f0-9]{32}\\$[a-f0-9]{64,40960})\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39100,
+				"extended": false,
+				"name": "Kerberos 5 TGS-REP etype 1",
+				"samples": [
+					"$krb5tgs$1$user$realm$0a47b86e58028355b853b493fde21c3b$71dc52f58d538ed229fb3b0ce43e9a0e4801773037e956cff5547b558e295dbc0a89a48c7efb1b5c6fd856a37db0adea1a76fefcf8a922d4d5c288cc69e542b5de3eb02876e0e018783b3fcd5b9fe8f0b8b208928c8912a5039812078d5b100e4914875c8d8178ff41756945496d507b1a062f52c28b79f9668171a8cf3d2a3ebb97d5d6ba5a136f0d9845b14058455e681f7b067177a96c5cfc20fb78a04b8838f6b86dd52fb316e74ab1c884bdae20"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A\\$krb5asrep\\$23\\$(?:[^:$]+:)?[a-f0-9]{32}\\$[a-f0-9]{64,40960}\\Z",
 		"modes": [
 			{
