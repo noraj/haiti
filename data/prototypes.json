@@ -3406,6 +3406,20 @@
 		]
 	},
 	{
+		"regex": "\\A\\$krb5pa\\$3\\$(?:[^$]{1,511}\\$[^$]{1,511}\\$[a-f0-9]{32}\\$[a-f0-9]{32,96}|[^$]{1,511}\\$[^$]{1,511}\\$[a-f0-9]{64,128})\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39000,
+				"extended": false,
+				"name": "Kerberos 5 AS-REQ Pre-Auth etype 3",
+				"samples": [
+					"$krb5pa$3$user$realm$df8e4459369e8f512f827f8a55b552c2$4668bc8fd02db4118264d02c1c952b1018636eb1d3e0888ac5c860d9ee897b6ed71483dc0bbfa4d7"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A\\$krb5tgs\\$23\\$(?:[^$]+\\$[^$]+\\$[^$]+\\$)?[a-f0-9]{32}\\$[a-f0-9]{64,40960}\\Z",
 		"modes": [
 			{
