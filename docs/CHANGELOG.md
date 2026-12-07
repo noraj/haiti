@@ -7,6 +7,7 @@
     - Ruby 3.2 is ([EOL](https://www.ruby-lang.org/en/downloads/branches/))
     - parallel-2.1.0 requires ruby version >= 3.3
 - **Additions**:
+  - Apple DMG (cdsaencr v1, PBKDF2-HMAC-SHA1 + 3DES key wrap) (Hashcat 38302) (#298)
   - Add hash file input support [#267][#267]
   - Microsoft SNTP [#227][#227] [#272][#272]
   - Ansible Vault [#273][#273]
