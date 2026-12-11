@@ -53,7 +53,13 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - xxHash32 [#298][#298]
+  - xxHash64 [#298][#298]
+  - Jenkins lookup8 [#298][#298]
+  - 3DES (2 key) [#298][#298]
 - **Enhancements**:
+  - Tiger-192 (4 rounds)
+    - Add HC support [#298][#298]
   - yescrypt
     - Add HC support [#277][#277]
   - gost-yescrypt
