@@ -7,7 +7,6 @@
     - Ruby 3.2 is ([EOL](https://www.ruby-lang.org/en/downloads/branches/))
     - parallel-2.1.0 requires ruby version >= 3.3
 - **Additions**:
-  - OpenSSL enc (AES-CBC, EVP_BytesToKey) (Hashcat 2300) (#298)
   - Add hash file input support [#267][#267]
   - Microsoft SNTP [#227][#227] [#272][#272]
   - Ansible Vault [#273][#273]
@@ -54,6 +53,7 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - OpenSSL enc (AES-CBC, EVP_BytesToKey) [#298][#298]
 - **Enhancements**:
   - yescrypt
     - Add HC support [#277][#277]
