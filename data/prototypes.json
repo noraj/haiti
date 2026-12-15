@@ -8591,6 +8591,10 @@
 				"name": "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
 				"samples": [
 					"$openssl$0$2$8$104b209a894f6f85$b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$0$64$b02c988ebdb3ab5fd68a946d97e5e13bc451abfcc9af6a383398c499ca894175b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$1$hashcat"
+				]
+			}
+		]
+	},
 		"regex": "\\A\\$encfs\\$\\d{3}\\*\\d{1,10}\\*\\d\\*\\d{1,2}\\*[a-f0-9]{2,80}\\*\\d{2}\\*[a-f0-9]{72,104}\\Z",
 		"modes": [
 			{
