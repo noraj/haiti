@@ -54,6 +54,7 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - OpenSSL enc (AES-CBC, EVP_BytesToKey) [#298][#298]
   - IKE-PSK SHA256 [#298][#298]
   - EncFS (AES) [#298][#298]
   - xxHash32 [#298][#298]
