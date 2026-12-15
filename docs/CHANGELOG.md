@@ -62,6 +62,7 @@
   - xxHash64 [#298][#298]
   - Jenkins lookup8 [#298][#298]
   - 3DES (2 key) [#298][#298]
+  - Kerberos 5 AS-REQ Pre-Auth etype 3 [#298][#298]
 - **Enhancements**:
   - Tiger-192 (4 rounds)
     - Add HC support [#298][#298]
