@@ -54,6 +54,7 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - IKE-PSK SHA256 [#298][#298]
   - EncFS (AES) [#298][#298]
   - xxHash32 [#298][#298]
   - xxHash64 [#298][#298]
@@ -127,6 +128,7 @@
 [#272]:https://github.com/noraj/haiti/pull/272
 [#273]:https://github.com/noraj/haiti/pull/273
 [#277]:https://github.com/noraj/haiti/pull/277
+[#298]:https://github.com/noraj/haiti/issues/298
 
 ## [4.0.0]
 
