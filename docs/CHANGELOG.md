@@ -54,7 +54,22 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - GPG (AES-256 (SHA-512($pass)), Symmetric, MDC) [#298][#298]
+  - GPG (AES-256 (SHA-256($pass)), Symmetric, MDC) [#298][#298]
+  - GPG (AES-256 (SHA-1($pass)), Symmetric, MDC) [#298][#298]
+  - OpenSSL enc (AES-CBC, EVP_BytesToKey) [#298][#298]
+  - IKE-PSK SHA256 [#298][#298]
+  - EncFS (AES) [#298][#298]
+  - xxHash32 [#298][#298]
+  - xxHash64 [#298][#298]
+  - Jenkins lookup8 [#298][#298]
+  - 3DES (2 key) [#298][#298]
+  - Kerberos 5 AS-REQ Pre-Auth etype 3 [#298][#298]
+  - PKZIP (Streaming) [#298][#298]
+  - bcrypt file encryption (.bfe) [#298][#298]
 - **Enhancements**:
+  - Tiger-192 (4 rounds)
+    - Add HC support [#298][#298]
   - yescrypt
     - Add HC support [#277][#277]
   - gost-yescrypt
@@ -120,6 +135,7 @@
 [#272]:https://github.com/noraj/haiti/pull/272
 [#273]:https://github.com/noraj/haiti/pull/273
 [#277]:https://github.com/noraj/haiti/pull/277
+[#298]:https://github.com/noraj/haiti/issues/298
 
 ## [4.0.0]
 
