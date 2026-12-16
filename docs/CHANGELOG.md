@@ -53,6 +53,7 @@
   - Stargazer Stellar Wallet XLM [#277][#277]
   - Veeam VBK [#277][#277]
   - WBB4 (Woltlab Burning Board) [#277][#277]
+  - Dashlane (legacy, local master password) [#298][#298]
   - GPG (AES-256 (SHA-512($pass)), Symmetric, MDC) [#298][#298]
   - GPG (AES-256 (SHA-256($pass)), Symmetric, MDC) [#298][#298]
   - GPG (AES-256 (SHA-1($pass)), Symmetric, MDC) [#298][#298]
