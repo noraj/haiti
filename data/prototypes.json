@@ -258,6 +258,33 @@
 				"samples": [
 					"65c1f848fe38cce6:4260950400318054"
 				]
+			},
+			{
+				"john": null,
+				"hashcat": 39500,
+				"extended": false,
+				"name": "xxHash64",
+				"samples": [
+					"b24dc231fe18562d:0123456789abcdef"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 44400,
+				"extended": false,
+				"name": "Jenkins lookup8",
+				"samples": [
+					"cfb3d23ad3be63d2:0123456789abcdef"
+				]
+			},
+			{
+				"john": null,
+				"hashcat": 14300,
+				"extended": false,
+				"name": "3DES (2 key)",
+				"samples": [
+					"eeb9b9f804ecd15d:7428288455525516"
+				]
 			}
 		]
 	},
@@ -1652,12 +1679,13 @@
 			},
 			{
 				"john": null,
-				"hashcat": null,
+				"hashcat": 40176,
 				"extended": false,
 				"name": "Tiger-192 (4 rounds)",
 				"samples": [
 					"8bdfc06464be0d412d8896dc768941de514d9dfc5117649a",
-					"8773d6449a517e9edad0dcaea8340b1974132b8e27415a33"
+					"8773d6449a517e9edad0dcaea8340b1974132b8e27415a33",
+					"4244ab3f72b7b80fc49b54a4c01fadf87c255c674c850a67"
 				]
 			}
 		]
@@ -2013,6 +2041,20 @@
 				"name": "bcrypt(sha256($pass)) / bcryptsha256",
 				"samples": [
 					"$2b$10$FxDtpTNaL303lLcWtd6LFO2U6Gc63VJ07qycHcfqbQQ71GhO/qSzu"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A[a-f0-9]{8}:[a-f0-9]{8}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39600,
+				"extended": false,
+				"name": "xxHash32",
+				"samples": [
+					"df7c3631:89abcdef"
 				]
 			}
 		]
@@ -3406,6 +3448,21 @@
 		]
 	},
 	{
+		"regex": "\\A\\$krb5pa\\$3\\$(?:[^$]{1,511}\\$[^$]{1,511}\\$[a-f0-9]{32}\\$[a-f0-9]{32}(?:[a-f0-9]{16}){0,12}|[^$]{1,511}\\$[^$]{1,511}\\$[a-f0-9]{64}(?:[a-f0-9]{16}){0,12})\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 39000,
+				"extended": false,
+				"name": "Kerberos 5 AS-REQ Pre-Auth etype 3",
+				"samples": [
+					"$krb5pa$3$user$realm$df8e4459369e8f512f827f8a55b552c2$4668bc8fd02db4118264d02c1c952b1018636eb1d3e0888ac5c860d9ee897b6ed71483dc0bbfa4d7",
+					"$krb5pa$3$user$realm$4668bc8fd02db4118264d02c1c952b1018636eb1d3e0888ac5c860d9ee897b6ed71483dc0bbfa4d7df8e4459369e8f512f827f8a55b552c2"
+				]
+			}
+		]
+	},
+	{
 		"regex": "\\A\\$krb5tgs\\$23\\$(?:[^$]+\\$[^$]+\\$[^$]+\\$)?[a-f0-9]{32}\\$[a-f0-9]{64,40960}\\Z",
 		"modes": [
 			{
@@ -4258,6 +4315,20 @@
 				"hashcat": 5400,
 				"extended": false,
 				"name": "IKE-PSK SHA1"
+			}
+		]
+	},
+	{
+		"regex": "\\A(?:[a-f0-9]{2}){0,512}(?::(?:[a-f0-9]{2}){0,512}){5}:(?!(?:[a-f0-9]{2}:?){64}[a-f0-9]*:)(?:[a-f0-9]{2}){0,64}:(?:[a-f0-9]{2}){0,64}:[a-f0-9]{64}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 38100,
+				"extended": false,
+				"name": "IKE-PSK SHA256",
+				"samples": [
+					"101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f:808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf:0011223344556677:8899aabbccddeeff:404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f70717273:01000000c0000201:a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf:c0c1c2c3c4c5c6c7c8c9cacbcccdcecf:8673eea20ce3f1b51bd45531bfb62f83079717d6a3afb4543b8d6ad378eae10d"
+				]
 			}
 		]
 	},
@@ -8535,6 +8606,104 @@
 				"name": "Dashlane (legacy, local master password)",
 				"samples": [
 					"$dashlane$1*523f57cffb40609f4a3b00288a1223cf8ec4b8c1610fe4afdea345a21563eae9*220*5e906e7dce3d12999bf7d627756e2267f3f5061e457a47736d1174959ed4f9e316a30fdee0a60493de83dd6f8b669ed420172ad9e2f1c1269aa9716d664cf2a005b44834f696c0473a8858647adc07d9b02ec3ece33eae250289bb1d2efbe9c4c181ae326dccabb552939f5fca72dc4b83c846e95a67eb3fbd04ca5fc216f4de16893bb434ba878e34e1870fb1814355e192488bb6bdab8e18f3c983e599800c458711a27ebeb595f6757a1393035b92bbc46bc9ccea75b77ea47b413e08b3aa9818ebf3369eb954d1fa44a202c2cd9e28d48b3dd5a185caa4674caf"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$pkzip-stream\\$\\*[a-f0-9]\\*[a-f0-9]{1,16}\\*[a-f0-9]{1,16}\\*[a-f0-9]{1,16}\\*[a-f0-9]{8}\\*[a-f0-9]{2}\\*[a-f0-9]{24,512}\\*-\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 17240,
+				"extended": false,
+				"name": "PKZIP (Streaming)",
+				"samples": [
+					"$pkzip-stream$*0*0*5a*4e*c7da6c5b*c7*963adfae487332dce29a57023cf0bc4b9e4d1273142a8c580c7212de0ec7dc414e7e5f6b09e2e0f0bb7bedb35cb5cd3c62668ea2257c89c96c221a8068db1c001f90341405a2b38794c204c11956b9a676bf465416d53a119039*-"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$gpg\\$\\*0\\*\\d{2,4}\\*[a-f0-9]{80,3072}\\*3\\*18\\*10\\*9\\*\\d{1,8}\\*[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": "gpg",
+				"hashcat": 17080,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-512($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*77*1318a713e347d8ea82e351b4b09e43e810f94a51ccd2342af27a1de2ed86ee467e0e1adc5b35401231923f245741d4728b8e29d845fac508e20b5c01a676ce3a30315e7489e82940e29f80772d*3*18*10*9*65536*a0fe0ce36d3030a7"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$gpg\\$\\*0\\*\\d{2,4}\\*[a-f0-9]{80,3072}\\*3\\*18\\*8\\*9\\*\\d{1,8}\\*[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": "gpg",
+				"hashcat": 17070,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-256($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*74*cf40ad9955f776b5fdca1d01bc537d52e9686708c76a659f8082eafc790ddcb493c5d7f162dd87a7947ad2712a44b013ac678bac757c29654bdb36ea191cb4676e15140ffc73de36aaac*3*18*8*9*65011712*a743336030810e94"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$gpg\\$\\*0\\*\\d{2,4}\\*[a-f0-9]{80,3072}\\*\\d\\*\\d{2}\\*\\d\\*\\d\\*\\d{1,8}\\*[a-f0-9]{16}\\Z",
+		"modes": [
+			{
+				"john": "gpg",
+				"hashcat": 17060,
+				"extended": false,
+				"name": "GPG (AES-256 (SHA-1($pass)), Symmetric, MDC)",
+				"samples": [
+					"$gpg$*0*63*1c890c019b24ce46afd906500094ad1afde4d56b9666dee9568cf2d47315b36e501b340813a62b8b82b72492b00a4595941ebd96de8eab636a00210bc57a13*3*18*2*9*65536*20538c8d69964d96"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$openssl\\$\\d\\$\\d\\$\\d{1,2}\\$[a-f0-9]{16}\\$[a-f0-9]{32,64}\\$(?:0\\$\\d{2,3}\\$[a-f0-9]{32,512}|1)\\$\\d(?:\\$[^\\r\\n]{1,255})?\\Z",
+		"modes": [
+			{
+				"john": "openssl-enc",
+				"hashcat": 2300,
+				"extended": false,
+				"name": "OpenSSL enc (AES-CBC, EVP_BytesToKey)",
+				"samples": [
+					"$openssl$0$2$8$104b209a894f6f85$b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$0$64$b02c988ebdb3ab5fd68a946d97e5e13bc451abfcc9af6a383398c499ca894175b0fd3c6fa26babf573a66d28d887c3763d8486dc95789d108e681e8c1943d5ef$1$hashcat"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$encfs\\$\\d{3}\\*\\d{1,10}\\*\\d\\*\\d{1,2}\\*[a-f0-9]{2,80}\\*\\d{2}\\*[a-f0-9]{72,104}\\Z",
+		"modes": [
+			{
+				"john": "encfs",
+				"hashcat": 2200,
+				"extended": false,
+				"name": "EncFS (AES)",
+				"samples": [
+					"$encfs$192*10000*0*20*59e4e3c5a420133eff84e7fca2ba8fa35a932506*44*561fe2ac319eba49867cbe3a48eaf0fa776bd7c1e6ccdcbc1928e57af6f8219aeca08cad2b724cef32ad4c67"
+				]
+			}
+		]
+	},
+	{
+		"regex": "\\A\\$bfe\\$\\d\\$\\d\\$[a-f0-9]{32}\\Z",
+		"modes": [
+			{
+				"john": null,
+				"hashcat": 44800,
+				"extended": false,
+				"name": "bcrypt file encryption (.bfe)",
+				"samples": [
+					"$bfe$0$1$3df99b78ab57b6bebdf53f2b66b69c0b"
 				]
 			}
 		]
