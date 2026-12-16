@@ -7,7 +7,6 @@
     - Ruby 3.2 is ([EOL](https://www.ruby-lang.org/en/downloads/branches/))
     - parallel-2.1.0 requires ruby version >= 3.3
 - **Additions**:
-  - bcrypt file encryption (.bfe) [#298][#298]
   - Add hash file input support [#267][#267]
   - Microsoft SNTP [#227][#227] [#272][#272]
   - Ansible Vault [#273][#273]
@@ -65,6 +64,8 @@
   - Jenkins lookup8 [#298][#298]
   - 3DES (2 key) [#298][#298]
   - Kerberos 5 AS-REQ Pre-Auth etype 3 [#298][#298]
+  - PKZIP (Streaming) [#298][#298]
+  - bcrypt file encryption (.bfe) [#298][#298]
 - **Enhancements**:
   - Tiger-192 (4 rounds)
     - Add HC support [#298][#298]
