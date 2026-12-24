@@ -32,6 +32,7 @@ class HaitiTest < Minitest::Test
     assert_empty(HashIdentifier.samples('Django(SHA-384)'))
     assert_empty(HashIdentifier.samples('nonexistant'))
     assert_empty(HashIdentifier.samples(9_999_999_999_999))
+    assert_empty(HashIdentifier.samples(''))
   end
 
   def test_hashidentifier_object_list
