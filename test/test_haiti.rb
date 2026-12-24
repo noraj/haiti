@@ -39,6 +39,8 @@ class HaitiTest < Minitest::Test
     assert_instance_of(Array, olist)
     assert_instance_of(HashIdentifier::Chf, olist.first)
     refute_empty(olist)
+    refs = olist.map { |c| [c.name, c.john, c.hashcat, c.extended] }
+    assert_equal(refs.uniq.size, refs.size)
   end
 
   def test_hashidentifier_list

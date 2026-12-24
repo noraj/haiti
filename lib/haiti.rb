@@ -66,7 +66,7 @@ class HashIdentifier
          d['modes'].map do |m|
            Chf.new(m)
          end
-       end).sort { |a, b| a.name.downcase <=> b.name.downcase }.uniq
+       end).sort { |a, b| a.name.downcase <=> b.name.downcase }.uniq { |c| [c.name, c.john, c.hashcat, c.extended] }
     end
   end
 
