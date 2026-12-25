@@ -62,11 +62,12 @@ class HashIdentifier
     # List all hash types available as <Chf> object
     # @return [Array<Chf>] a list of hash types object
     def object_list
-      (PROTOTYPES.flat_map do |d|
-         d['modes'].map do |m|
-           Chf.new(m)
-         end
-       end).sort { |a, b| a.name.downcase <=> b.name.downcase }.uniq { |c| [c.name, c.john, c.hashcat, c.extended] }
+      modes = PROTOTYPES.flat_map { |d| d['modes'] }
+      merged = modes.group_by { |m| [m['name'], m['john'], m['hashcat'], m['extended']] }.values.map do |group|
+        samples = group.flat_map { |m| m['samples'] || [] }.uniq
+        group.first.merge('samples' => samples.empty? ? nil : samples)
+      end
+      merged.map { |m| Chf.new(m) }.sort { |a, b| a.name.downcase <=> b.name.downcase }
     end
   end
 

@@ -41,6 +41,8 @@ class HaitiTest < Minitest::Test
     refute_empty(olist)
     refs = olist.map { |c| [c.name, c.john, c.hashcat, c.extended] }
     assert_equal(refs.uniq.size, refs.size)
+    ntlm = olist.find { |c| c.name == 'NTLM' }
+    assert_equal(2, ntlm.samples.size)
   end
 
   def test_hashidentifier_list
